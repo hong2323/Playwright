@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import { text } from 'node:stream/consumers';
 
 test('UI component test', async ({ browser }) => {
     const context = await browser.newContext();
@@ -24,10 +25,13 @@ test('UI component test', async ({ browser }) => {
 
     //Child Windows/Tabs
     const documentLink = page.locator("a[href*='documents-request']");
-    await Promise.all([
+    const [newPage] = await Promise.all([
         context.waitForEvent('page'),
         documentLink.click(),
-    ]);
+    ])
+    const text = await newPage.locator(".red").textContent();
+    console.log(text);
+
     
     
 

@@ -1,0 +1,32 @@
+import { test, expect } from '@playwright/test';
+
+test('test', async ({ page }) => {
+  await page.goto('https://demoqa.com/');
+  await page.getByRole('link', { name: 'Forms' }).click();
+  await page.getByRole('link', { name: 'Practice Form' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).click();
+  await page.getByRole('textbox', { name: 'First Name' }).fill('hong');
+  await page.getByRole('textbox', { name: 'Last Name' }).click();
+  await page.getByRole('textbox', { name: 'Last Name' }).fill('quach');
+  await page.getByRole('textbox', { name: 'name@example.com' }).click();
+  await page.getByRole('textbox', { name: 'name@example.com' }).fill('hong@gmail.com');
+  await page.getByRole('radio', { name: 'Female' }).check();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).click();
+  await page.getByRole('textbox', { name: 'Mobile Number' }).fill('0362145474');
+  await page.locator('#dateOfBirthInput').click();
+  await page.locator('.react-datepicker__month-select').selectOption('8'); 
+  await page.locator('.react-datepicker__year-select').selectOption('1997');
+  await page.locator('.react-datepicker__day--023:not(.react-datepicker__day--outside-month)').click();
+  await page.locator('#subjectsInput').fill('m');
+  await page.getByRole('option', { name: 'Maths' }).click();
+  await page.getByRole('checkbox', { name: 'Music' }).check();
+  await page.getByRole('textbox', { name: 'Current Address' }).click();
+  await page.getByRole('textbox', { name: 'Current Address' }).fill('Ha Noi');
+  await page.locator('#state').click();
+  await page.getByText('NCR', { exact: true }).click();
+  await page.locator('#city').click();
+  await page.getByText('Delhi', { exact: true }).click();
+  await page.getByRole('button', { name: 'Submit' }).click();
+  await page.getByText('Thanks for submitting the form').click();
+  await expect(page.getByText('Thanks for submitting the form')).toBeVisible();
+});
