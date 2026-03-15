@@ -8,7 +8,7 @@ test('Mixed Test', async ({ page, request }) => {
     const userEmail = apiData.email;
 
     //Go to a page and fill form with API data
-    await page.goto('https://the-internet.herokuapp.com/login');
+    await page.goto('https://the-internet.herokuapp.com/login', { waitUntil: 'domcontentloaded' });
     await page.fill('#username', userName);
     await page.fill('#password', userEmail);
     await page.click('button[type="submit"]');
@@ -17,3 +17,7 @@ test('Mixed Test', async ({ page, request }) => {
     const errorMessage = page.locator('#flash');
     await expect(errorMessage).toContainText('Your username is invalid!');
 });
+
+test('test', async ({page}) => {
+     
+})

@@ -13,7 +13,13 @@ const config = {
     headless: false,
     screenshot: 'on',
     trace: 'on'   
-  }
+  },
+  use: {
+  ignoreHTTPSErrors: true,
+},
+  // projects: [
+  // { name: 'chromium', use: { browserName: 'chromium' } },
+  // { name: 'firefox', use: { browserName: 'firefox' } },]
 };
 
 module.exports = config;
